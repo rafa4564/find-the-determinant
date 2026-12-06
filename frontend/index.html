@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kalkulator Determinan</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <h1>Kalkulator Determinan</h1>
+      <p class="subtitle">
+        Perhitungan determinan matriks bilangan bulat (maksimal <strong>4 &times; 4</strong>)
+        menggunakan metode Ekspansi Kofaktor tanpa angka desimal.
+      </p>
+    </header>
+
+    <main class="main-grid">
+      <!-- Bagian 1: Pengaturan Ordo Matriks (m x n) -->
+      <section class="card" aria-labelledby="judul-ordo">
+        <div class="card-header">
+          <span class="step-num">1</span>
+          <h2 id="judul-ordo">Tentukan Ordo Matriks (m &times; n)</h2>
+        </div>
+
+        <div class="ordo-controls">
+          <div class="input-group">
+            <label for="input-baris">Jumlah Baris (m)</label>
+            <input
+              type="text"
+              id="input-baris"
+              inputmode="numeric"
+              value="3"
+              placeholder="1 - 4"
+              aria-label="Jumlah Baris"
+            />
+          </div>
+
+          <div class="kali-simbol" aria-hidden="true">&times;</div>
+
+          <div class="input-group">
+            <label for="input-kolom">Jumlah Kolom (n)</label>
+            <input
+              type="text"
+              id="input-kolom"
+              inputmode="numeric"
+              value="3"
+              placeholder="1 - 4"
+              aria-label="Jumlah Kolom"
+            />
+          </div>
+
+          <button type="button" id="btn-terapkan-ordo" class="btn btn-primary">
+            Buat Matriks
+          </button>
+        </div>
+
+        <div class="preset-bar">
+          <span class="preset-label">Ordo Cepat:</span>
+          <button type="button" class="btn-chip" data-ordo="1">1&times;1</button>
+          <button type="button" class="btn-chip" data-ordo="2">2&times;2</button>
+          <button type="button" class="btn-chip" data-ordo="3">3&times;3</button>
+          <button type="button" class="btn-chip" data-ordo="4">4&times;4</button>
+        </div>
+
+        <div id="pesan-ordo" class="alert hidden" role="alert"></div>
+      </section>
+
+      <!-- Bagian 2: Input Elemen Matriks Dinamis & Pilihan Format Output -->
+      <section class="card" aria-labelledby="judul-elemen">
+        <div class="card-header">
+          <span class="step-num">2</span>
+          <h2 id="judul-elemen">Masukkan Elemen Matriks (Bilangan Bulat)</h2>
+        </div>
+
+        <p class="helper-text">
+          Hanya menerima bilangan bulat positif, nol, atau negatif (contoh: <code>-5</code>, <code>0</code>, <code>12</code>). Desimal tidak diperbolehkan.
+        </p>
+
+        <div class="matriks-wrapper">
+          <div class="matriks-bracket">
+            <div id="grid-matriks" class="matriks-grid" aria-label="Grid input elemen matriks"></div>
+          </div>
+        </div>
+
+        <div class="aksi-sekunder">
+          <button type="button" id="btn-acak" class="btn btn-outline">
+            Isi Acak
+          </button>
+          <button type="button" id="btn-reset" class="btn btn-outline">
+            Kosongkan / Nol
+          </button>
+        </div>
+
+        <div class="mode-section">
+          <span class="mode-title">Pilihan Format Output:</span>
+          <div class="radio-group">
+            <label class="radio-card">
+              <input type="radio" name="mode-output" value="1" />
+              <span class="radio-content">
+                <strong>Hasil Akhir Saja</strong>
+                <small>Menampilkan nilai determinan langsung.</small>
+              </span>
+            </label>
+
+            <label class="radio-card">
+              <input type="radio" name="mode-output" value="2" checked />
+              <span class="radio-content">
+                <strong>Hasil + Langkah Perhitungan</strong>
+                <small>Menampilkan proses Ekspansi Kofaktor step-by-step.</small>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <button type="button" id="btn-hitung" class="btn btn-primary btn-full">
+          Hitung Determinan
+        </button>
+
+        <div id="pesan-error" class="alert hidden" role="alert"></div>
+      </section>
+
+      <!-- Bagian 3: Tampilan Hasil Akhir & Langkah Perhitungan -->
+      <section id="panel-hasil" class="card card-hasil hidden" aria-live="polite">
+        <div class="card-header">
+          <span class="step-num">3</span>
+          <h2>Hasil Perhitungan</h2>
+        </div>
+
+        <div class="hasil-box">
+          <span class="hasil-label">Nilai Determinan:</span>
+          <div id="nilai-determinan" class="hasil-angka">0</div>
+          <p id="catatan-determinan" class="hasil-catatan hidden"></p>
+        </div>
+
+        <div id="wadah-langkah" class="langkah-box hidden">
+          <h3>Langkah-Langkah Perhitungan (Ekspansi Kofaktor)</h3>
+          <pre id="teks-langkah" class="langkah-pre"></pre>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>Algoritma Ekspansi Kofaktor (Integer Murni) &bull; Berjalan Langsung di Browser</p>
+    </footer>
+  </div>
+
+  <script src="matriks.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
